@@ -1,0 +1,19 @@
+{{define "content"}}
+<div class="search-page">
+    <div class="search-box">
+        <input
+            type="text"
+            name="q"
+            placeholder="Stadt, PLZ oder Straße ..."
+            autocomplete="off"
+            autofocus
+            hx-get="/markets"
+            hx-trigger="input changed delay:300ms, keyup[key=='Enter']"
+            hx-target="#results"
+            hx-indicator="#search-spinner"
+        >
+        <span id="search-spinner" class="htmx-indicator">suche ...</span>
+        <div id="results"></div>
+    </div>
+</div>
+{{end}}

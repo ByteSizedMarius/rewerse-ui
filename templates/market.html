@@ -1,0 +1,63 @@
+{{define "content"}}
+{{with .Data}}
+<div class="market-page">
+
+    {{/* Market header */}}
+    <section class="market-header">
+        <a href="/" class="back-link">← Suche</a>
+        <h1>{{.Market.Market.Name}}</h1>
+        <p class="market-company">{{.Market.Market.CompanyName}}</p>
+        <div class="market-meta">
+            <span class="market-address">{{.Market.Market.Street}}, {{.Market.Market.ZipCode}} {{.Market.Market.City}}</span>
+            {{if eq .Market.Market.OpeningStatus.OpenState "OPEN"}}
+                <span class="status-badge open">● {{.Market.Market.OpeningStatus.StatusText}} {{.Market.Market.OpeningStatus.InfoText}}</span>
+            {{else}}
+                <span class="status-badge closed">● {{.Market.Market.OpeningStatus.StatusText}}</span>
+            {{end}}
+        </div>
+        <div class="market-hours">
+            {{range .Market.Market.OpeningInfo}}
+                <span class="hours-row"><strong>{{.Days}}</strong> {{.Hours}}</span>
+            {{end}}
+        </div>
+    </section>
+
+    {{/* Validity banner */}}
+    <div class="valid-banner">
+        Angebote gültig bis <strong>{{.Discounts.ValidUntil.Format "02.01.2006"}}</strong>
+    </div>
+
+    {{/* Discount categories */}}
+    {{range .Discounts.Categories}}
+    <section class="category-section">
+        <h2 class="category-title">{{.Title}}<span class="offer-count">{{len .Offers}}</span></h2>
+
+        <div class="discount-grid">
+            {{range .Offers}}
+            <article class="discount-card">
+                {{if .Images}}
+                <div class="card-image">
+                    <img src="{{index .Images 0}}" alt="{{.Title}}" loading="lazy">
+                </div>
+                {{end}}
+                <div class="card-body">
+                    <h3 class="card-title">{{.Title}}</h3>
+                    {{if .Subtitle}}<p class="card-subtitle">{{.Subtitle}}</p>{{end}}
+                    {{if .Manufacturer}}<p class="card-manufacturer">{{.Manufacturer}}</p>{{end}}
+                </div>
+                <div class="card-footer">
+                    {{if .PriceRaw}}
+                    <div class="price-badge">
+                        <span class="price-text">{{.PriceRaw}}</span>
+                    </div>
+                    {{end}}
+                </div>
+            </article>
+            {{end}}
+        </div>
+    </section>
+    {{end}}
+
+</div>
+{{end}}
+{{end}}

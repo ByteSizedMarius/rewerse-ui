@@ -1,0 +1,26 @@
+{{define "market_results.html"}}
+{{if .}}
+<div class="market-list">
+    {{range .}}
+    <a href="/market/{{.WWIdent}}" class="market-row">
+        <div class="market-row-status {{if eq .OpeningStatus.OpenState "OPEN"}}open{{else}}closed{{end}}"></div>
+        <div class="market-row-info">
+            <strong class="market-row-name">{{.Name}}</strong>
+            <span class="market-row-address">{{.Street}}, {{.ZipCode}} {{.City}}</span>
+        </div>
+        <div class="market-row-badge">
+            {{if eq .OpeningStatus.OpenState "OPEN"}}
+                <span class="status-pill open">{{.OpeningStatus.InfoText}}</span>
+            {{else}}
+                <span class="status-pill closed">Geschlossen</span>
+            {{end}}
+        </div>
+    </a>
+    {{end}}
+</div>
+{{else}}
+<div class="no-results">
+    <p>Kein Markt gefunden.</p>
+</div>
+{{end}}
+{{end}}
